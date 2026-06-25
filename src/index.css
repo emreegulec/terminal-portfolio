@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000; 
+  color: #00ff41; 
+  font-family: 'Fira Code', 'Courier New', monospace;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  text-shadow: 0 0 4px #00ff41; 
+  overflow: hidden; /* Dışarı taşmaları engelle */
+}
+
+/* Arka plan kod yağmuru için Canvas sınıfı */
+.matrix-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  opacity: 0.25; /* Çok parlak olmasın, yazıları engellemesin */
+  pointer-events: none;
+}
+
+/* CRT Ekran Tarama Çizgileri */
+body::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  z-index: 2;
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* Terminalin asıl kutusu */
+.terminal-container {
+  position: relative;
+  padding: 20px;
+  height: 100%;
+  overflow-y: auto;
+  z-index: 3;
+}
+
+/* Açılış (Boot) Ekranı Stili */
+.boot-screen {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.ascii-art {
+  white-space: pre;
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #00ff41;
+  text-shadow: 0 0 10px #00ff41;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #008f11; }
+
+.input-line { display: flex; align-items: center; margin-top: 10px; }
+.prompt { margin-right: 10px; font-weight: bold; }
+.terminal-input { background: transparent; border: none; color: #00ff41; font-family: inherit; font-size: 16px; flex-grow: 1; outline: none; }
+
+/* YENİ: Daktilo / Render Efekti */
+.render-anim {
+  animation: scanlines-reveal 0.6s ease-out forwards;
+  overflow: hidden;
+}
+
+@keyframes scanlines-reveal {
+  0% { max-height: 0; opacity: 0; }
+  100% { max-height: 600px; opacity: 1; }
+}
+/* YENİ: React'in ana kapsayıcısını ekrana kilitliyoruz */
+#root {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+.terminal-container {
+  position: relative;
+  padding: 20px;
+  height: 100vh; /* %100 yerine 100vh (Viewport Height) yaptık */
+  box-sizing: border-box; /* 20px padding'in ekranı taşırmasını engeller */
+  overflow-y: auto; /* Sadece yazılar ekrana sığmadığında kaydırma çubuğunu göster */
+  z-index: 3;
+  width: 100%;
+}
